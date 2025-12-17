@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Portal - Select Your Login</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 60px 40px;
+            text-align: center;
+            max-width: 600px;
+            width: 100%;
+        }
+        
+        h1 {
+            color: #333;
+            font-size: 2.5em;
+            margin-bottom: 15px;
+        }
+        
+        .subtitle {
+            color: #666;
+            font-size: 1.1em;
+            margin-bottom: 50px;
+        }
+        
+        .portal-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .portal-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 40px;
+            border-radius: 15px;
+            text-decoration: none;
+            color: white;
+            font-size: 1.2em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            min-width: 220px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .user-portal {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .admin-portal {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        
+        .portal-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        .portal-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+        
+        .portal-label {
+            font-size: 1.3em;
+        }
+        
+        .features {
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 2px solid #eee;
+        }
+        
+        .features h3 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        
+        .feature-list {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .feature-item {
+            text-align: left;
+            max-width: 250px;
+        }
+        
+        .feature-item h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .feature-item ul {
+            list-style: none;
+            color: #666;
+            line-height: 1.8;
+        }
+        
+        .feature-item ul li:before {
+            content: "✓ ";
+            color: #667eea;
+            font-weight: bold;
+            margin-right: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔐 API Portal</h1>
+        <p class="subtitle">Select your portal to access the APIs</p>
+        
+        <div class="portal-buttons">
+            <a href="/user-login/" class="portal-btn user-portal">
+                <div class="portal-icon">👤</div>
+                <div class="portal-label">User Login</div>
+            </a>
+            
+            <a href="/admin-login/" class="portal-btn admin-portal">
+                <div class="portal-icon">👨‍💼</div>
+                <div class="portal-label">Admin Login</div>
+            </a>
+        </div>
+        
+        <div class="features">
+            <h3>Portal Features</h3>
+            <div class="feature-list">
+                <div class="feature-item">
+                    <h4>User Portal</h4>
+                    <ul>
+                        <li>User Registration</li>
+                        <li>User Login</li>
+                        <li>View Profile</li>
+                        <li>Change Password</li>
+                        <li>Reset Password</li>
+                    </ul>
+                </div>
+                
+                <div class="feature-item">
+                    <h4>Admin Portal</h4>
+                    <ul>
+                        <li>List All Users</li>
+                        <li>View User Details</li>
+                        <li>Activate/Deactivate</li>
+                        <li>Delete Users</li>
+                        <li>Reset Passwords</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

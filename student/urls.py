@@ -1,11 +1,24 @@
-from django.urls import path
-from .views import activateuserview, deluserview, getuserview, registeruserview, loginuserview,deactivateuserview
+"""
+USER API URLs - For regular user-facing endpoints
+Routes for registration, login, profile, and password management.
+"""
+
+from django.urls import include, path
+from .views import (
+    RegisterUserView,
+    LoginUserView,
+    UserProfileView,
+    UserChangePasswordView,
+    UserResetPasswordView,
+)
 
 urlpatterns = [
-    path('register/', registeruserview.as_view(), name='register'),
-    path('login/', loginuserview.as_view(), name='login'),
-    path('getdata/<int:user_id>/', getuserview.as_view(), name='getdata'),
-    path('deletedata/<int:user_id>/', deluserview.as_view(), name='deletedata'),
-    path('deactivate/<int:user_id>/', deactivateuserview.as_view(), name='deactivate'),
-    path('activate/<int:user_id>/', activateuserview.as_view(), name='activate'),
+    # Public endpoints - No authentication required
+    path('register/', RegisterUserView.as_view(), name='user-register'),
+    path('login/', LoginUserView.as_view(), name='user-login'),
+    path('reset-password/', UserResetPasswordView.as_view(), name='user-reset-password'),
+    
+    # User profile endpoints - Requires authentication (token)
+    path('profile/', UserProfileView.as_view(), name='user-profile'),
+    path('change-password/', UserChangePasswordView.as_view(), name='user-change-password'),
 ]

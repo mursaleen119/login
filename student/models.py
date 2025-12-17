@@ -18,3 +18,13 @@ class Student(models.Model):
 def create_auth_token(sender, instance=None, created=False, **kwargs):
     if created:
         Token.objects.create(user=instance)
+        
+# Create your models here.        
+class article(models.Model):
+    title=models.CharField(max_length=100)
+    content =models.TextField()
+    published_date=models.DateTimeField(auto_now_add=True)
+    
+
+    def __str__(self):
+        return self.title

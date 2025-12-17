@@ -15,14 +15,67 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path
+from django.urls import path, include, re_path
 from rest_framework.authtoken import views
-from django.contrib import admin
-from django.urls import path, include
+from rest_framework import permissions
+from drf_yasg.views import get_schema_view
+from drf_yasg import openapi
 
+# Combined Swagger schema for both User and Admin APIs
+schema_view = get_schema_view(
+    openapi.Info(
+        title="User & Admin API Portal",
+        default_version='v1',
+        description="""
+        **Unified API Portal - User & Admin Management**
+        
+        **User APIs:**
+        - User Registration
+        - User Login
+        - View Profile
+        - Change Password
+        - Reset Forgotten Password
+        
+        **Admin APIs:**
+        - List All Users
+        - View User Details
+        - Activate/Deactivate Users
+        - Delete Users
+        - Reset User Passwords
+        
+        **Authentication:**
+        1. Use Login API to get your token
+        2. Click "Authorize" button (🔓 icon)
+        3. Enter: `Token <your_token>`
+        4. All requests will use your token automatically
+        """,
+        contact=openapi.Contact(email="api@portal.local"),
+    ),
+    public=True,
+    permission_classes=(permissions.AllowAny,),
+    authentication_classes=[],
+)
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('api-token-auth/', views.obtain_auth_token),
-    path('api/student/', include('student.urls')),
+    
+    # Django admin panel
+    path('accounts/', include('django.contrib.auth.urls')),
+    
+    # Token authentication
+    path('api-token-auth/', views.obtain_auth_token, name='api-token-auth'),
+    
+    # USER APIs - For regular users (registration, login, profile)
+    path('api/user/', include('student.urls')),
+    
+    # ADMIN APIs - For administrators only (user management)
+    path('api/admin/', include('student.admin_urls')),
+    
+    # Unified Swagger UI - Shows both User and Admin APIs
+    re_path(r'^swagger(?P<format>\.json|\.yaml)$', schema_view.without_ui(cache_timeout=0), name='schema-json'),
+    path('swagger/', schema_view.with_ui('swagger', cache_timeout=0), name='schema-swagger-ui'),
+    path('', schema_view.with_ui('swagger', cache_timeout=0), name='home'),
+    
+    # Django Silk profiling
+    path('silk/', include('silk.urls', namespace='silk')),
 ]
